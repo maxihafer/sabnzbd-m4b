@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG SABNZBD_VERSION="4.3.1-ls162"
+ARG SABNZBD_VERSION="4.5.5-ls250"
 
 FROM sandreas/ffmpeg:5.0.1-3 as ffmpeg
 FROM sandreas/tone:v0.1.6 as tone
@@ -22,6 +22,11 @@ RUN echo "---- INSTALL RUNTIME PACKAGES ----" && \
   php83-xmlwriter \
   php83-openssl \
   && ln -s /usr/bin/php83 /bin/php
+
+# SABnzbd's python libraries: pick up security fixes newer than the base image
+RUN /lsiopy/bin/python -m pip install --no-cache-dir --upgrade \
+  "PyJWT>=2.14.0" \
+  "certifi>=2026.10.18"
 
 COPY --from=ffmpeg /usr/local/bin/ffmpeg /usr/local/bin/
 COPY --from=tone /usr/local/bin/tone /usr/local/bin/
