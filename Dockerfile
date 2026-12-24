@@ -34,12 +34,9 @@ COPY --from=mp4v2 /usr/local/bin/mp4* /usr/local/bin/
 COPY --from=mp4v2 /usr/local/lib/libmp4v2* /usr/local/lib/
 COPY --from=fdkaac /usr/local/bin/fdkaac /usr/local/bin/
 
-ARG M4B_TOOL_DOWNLOAD_LINK="https://github.com/sandreas/m4b-tool/releases/latest/download/m4b-tool.tar.gz"
+ARG M4B_TOOL_VERSION="v0.5.2"
 
-RUN wget "${M4B_TOOL_DOWNLOAD_LINK}" -O /tmp/m4b-tool.tar.gz && \
-  tar -xzf /tmp/m4b-tool.tar.gz -C "/tmp/" && \
-  mv "/tmp/m4b-tool.phar" /usr/local/bin/m4b-tool && \
-  chmod +x /usr/local/bin/m4b-tool && \
-  rm -rf /tmp/m4b-tool.tar.gz
+RUN wget "https://github.com/sandreas/m4b-tool/releases/download/${M4B_TOOL_VERSION}/m4b-tool.phar" -O /usr/local/bin/m4b-tool && \
+  chmod +x /usr/local/bin/m4b-tool
 
 
