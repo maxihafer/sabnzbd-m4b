@@ -21,6 +21,9 @@ RUN echo "---- INSTALL RUNTIME PACKAGES ----" && \
   php83-tokenizer \
   php83-xmlwriter \
   php83-openssl \
+  php83-curl \
+  php83-simplexml \
+  php83-zip \
   && ln -s /usr/bin/php83 /bin/php
 
 # SABnzbd's python libraries: pick up security fixes newer than the base image
