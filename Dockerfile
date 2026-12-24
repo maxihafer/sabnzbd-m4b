@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG SABNZBD_VERSION="4.3.1-ls162"
+ARG SABNZBD_VERSION="4.5.5-ls250"
 
 FROM sandreas/ffmpeg:5.0.1-3 as ffmpeg
 FROM sandreas/tone:v0.1.6 as tone
@@ -23,18 +23,20 @@ RUN echo "---- INSTALL RUNTIME PACKAGES ----" && \
   php83-openssl \
   && ln -s /usr/bin/php83 /bin/php
 
+# SABnzbd's python libraries: pick up security fixes newer than the base image
+RUN /lsiopy/bin/python -m pip install --no-cache-dir --upgrade \
+  "PyJWT>=2.14.0" \
+  "certifi>=2026.10.18"
+
 COPY --from=ffmpeg /usr/local/bin/ffmpeg /usr/local/bin/
 COPY --from=tone /usr/local/bin/tone /usr/local/bin/
 COPY --from=mp4v2 /usr/local/bin/mp4* /usr/local/bin/
 COPY --from=mp4v2 /usr/local/lib/libmp4v2* /usr/local/lib/
 COPY --from=fdkaac /usr/local/bin/fdkaac /usr/local/bin/
 
-ARG M4B_TOOL_DOWNLOAD_LINK="https://github.com/sandreas/m4b-tool/releases/latest/download/m4b-tool.tar.gz"
+ARG M4B_TOOL_VERSION="v0.5.2"
 
-RUN wget "${M4B_TOOL_DOWNLOAD_LINK}" -O /tmp/m4b-tool.tar.gz && \
-  tar -xzf /tmp/m4b-tool.tar.gz -C "/tmp/" && \
-  mv "/tmp/m4b-tool.phar" /usr/local/bin/m4b-tool && \
-  chmod +x /usr/local/bin/m4b-tool && \
-  rm -rf /tmp/m4b-tool.tar.gz
+RUN wget "https://github.com/sandreas/m4b-tool/releases/download/${M4B_TOOL_VERSION}/m4b-tool.phar" -O /usr/local/bin/m4b-tool && \
+  chmod +x /usr/local/bin/m4b-tool
 
 
